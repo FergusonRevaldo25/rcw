@@ -7,9 +7,10 @@ type Slide = {
   clientName: string;
   category: string;
   // "live" = a real site you control, safe to embed via iframe.
-  // "demo" = no real deployed site yet — rendered as a static card instead,
-  // since embedding arbitrary third-party URLs is unreliable (see note below).
-  kind: "live" | "demo";
+// "demo" = no real deployed site yet, rendered as a static card.
+// "static" = a real client project with an external site that cannot be
+// previewed reliably inside an iframe, so show a branded card and direct link.
+  kind: "live" | "demo" | "static";
   url?: string;
 };
 
@@ -23,8 +24,8 @@ type Slide = {
 // blocks embedding outright, and the browser will refuse to render it (the
 // card goes blank, or the console shows a "violates ... frame-ancestors"
 // error). That's the site's own security setting, not a bug here. For
-// anything without a live URL yet, use kind: "demo" — it renders a static
-// placeholder card instead of trying to embed.
+// anything without a live URL yet, use kind: "demo". For a real external
+// client site that cannot be embedded, use kind: "static".
 const SLIDES: Slide[] = [
   {
     id: "retreat-rfc",
@@ -37,7 +38,7 @@ const SLIDES: Slide[] = [
     id: "avora-travel",
     clientName: "Avora Travel",
     category: "Travel · client website",
-    kind: "live",
+    kind: "static",
     url: "https://www.avoratravel.co.za/",
   },
   {
@@ -96,6 +97,16 @@ export default function ClientSitesCarousel() {
             <p className="text-sm text-[var(--color-muted)]">
               {slide.category}
             </p>
+            {slide.kind === "static" && slide.url && (
+              <a
+                href={slide.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block text-sm font-semibold underline underline-offset-4"
+              >
+                Open Avora Travel ↗
+              </a>
+            )}
           </>
         )}
         renderCard={(slide, _index, isActive) => {
@@ -145,6 +156,20 @@ export default function ClientSitesCarousel() {
                     {slide.clientName}
                   </p>
                 )}
+              </div>
+            );
+          }
+
+          if (slide.kind === "static") {
+            return (
+              <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1d2845] via-[#345269] to-[#bd8964] p-5 text-white">
+                <div aria-hidden="true" className="absolute -right-10 -top-16 h-48 w-48 rounded-full border border-white/20" />
+                <div aria-hidden="true" className="absolute -right-4 -top-10 h-36 w-36 rounded-full border border-white/20" />
+                <span className="relative text-[10px] uppercase tracking-[0.2em] text-white/75">Travel · client website</span>
+                <div className="relative">
+                  <p className="text-xl font-semibold">Avora Travel</p>
+                  <p className="mt-1 text-xs text-white/80">Live preview unavailable in this card</p>
+                </div>
               </div>
             );
           }
