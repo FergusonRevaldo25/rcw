@@ -14,7 +14,6 @@ const routes = [
   "/customize",
   "/behind-the-scenes",
   "/launch",
-  "/rcw-lab",
   "/privacy-policy",
   "/terms-of-service",
   "/directory",
