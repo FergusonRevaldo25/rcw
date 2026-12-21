@@ -7,6 +7,14 @@ import MobileAppsSection from "@/components/MobileAppsSection";
 import MascotSticker from "@/components/MascotSticker";
 import TopRightMascotPeek from "@/components/TopRightMascotPeek";
 import Script from "next/script";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Custom Website Design & Development | RCW Cape Town" },
+  description:
+    "Get a custom website for your South African business. Explore clear starting prices, see real projects, and request a quote from RCW in Cape Town.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

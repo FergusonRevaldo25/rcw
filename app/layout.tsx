@@ -7,9 +7,23 @@ import BubbleBackground from "@/components/BubbleBackground";
 import { SiteConfigProvider } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "RCW — Custom Websites",
+  metadataBase: new URL("https://www.rcwonline.co.za"),
+  title: {
+    default: "Custom Websites for South African Businesses | RCW",
+    template: "%s | RCW",
+  },
   description:
     "RCW builds custom websites for local businesses. Pick your budget, see what you get, and launch a site that actually brings in customers.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_ZA",
+    siteName: "RCW",
+    title: "Custom Websites for South African Businesses | RCW",
+    description:
+      "Custom websites for local businesses, with clear pricing and direct support from RCW in Cape Town.",
+    url: "https://www.rcwonline.co.za",
+  },
 };
 
 export default function RootLayout({
@@ -26,6 +40,39 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.rcwonline.co.za/#organization",
+                  name: "RCW",
+                  url: "https://www.rcwonline.co.za",
+                  logo: "https://www.rcwonline.co.za/logox.png",
+                  email: "welcome@rcwonline.co.za",
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Cape Town",
+                    addressCountry: "ZA",
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.rcwonline.co.za/#website",
+                  name: "RCW",
+                  url: "https://www.rcwonline.co.za",
+                  publisher: {
+                    "@id": "https://www.rcwonline.co.za/#organization",
+                  },
+                  inLanguage: "en-ZA",
+                },
+              ],
+            }),
+          }}
+        />
         <BubbleBackground />
         <SiteConfigProvider>
           <Nav />

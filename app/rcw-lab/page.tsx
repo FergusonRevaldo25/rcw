@@ -7,7 +7,7 @@ import TiltCard from "@/components/rcw-lab/TiltCard";
 import CursorSpotlight from "@/components/rcw-lab/CursorSpotlight";
 
 export const metadata: Metadata = {
-  title: "RCW Lab — Where the RCW world comes to life",
+  title: "RCW Lab: Brand, Visuals, and Digital Experiments",
   description:
     "Explore the character, visuals, and digital experiments behind RCW.",
   alternates: { canonical: "/rcw-lab" },

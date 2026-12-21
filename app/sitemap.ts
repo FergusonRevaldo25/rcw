@@ -1,17 +1,23 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rcwonline.co.za";
+const SITE_URL = "https://www.rcwonline.co.za";
 
 // Update this list whenever you add or remove a route.
 const routes = [
   "",
   "/services",
+  "/clients",
   "/work",
   "/about",
   "/faq",
   "/contact",
   "/customize",
   "/behind-the-scenes",
+  "/launch",
+  "/rcw-lab",
+  "/privacy-policy",
+  "/terms-of-service",
+  "/directory",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

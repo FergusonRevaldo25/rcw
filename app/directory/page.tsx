@@ -8,6 +8,15 @@ type DirectoryEntry = {
   tagline: string;
 };
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "South African Web Design and Developer Directory",
+  description:
+    "Explore websites and services from independent web developers and studios. Submit your work for review in the RCW directory.",
+  alternates: { canonical: "/directory" },
+};
+
 // Manually curated after review from /directory/submit's emailed
 // notifications — add an approved entry here once you've checked the
 // link and screenshot actually belong to the person submitting.

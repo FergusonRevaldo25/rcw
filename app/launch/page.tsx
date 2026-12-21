@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Launch — how your site goes live | RCW",
+  title: "Website Launch, Hosting, and Domain Setup",
   description:
     "From signed-off design to live on your own web address: choosing a host and domain, connecting them, and getting found on Google. Who does what, step by step.",
+  alternates: { canonical: "/launch" },
 };
 
 type Who = "You" | "RCW" | "You and RCW";

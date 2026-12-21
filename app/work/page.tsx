@@ -4,6 +4,15 @@ type Project = {
   url: string;
 };
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Website Design Portfolio and Sample Builds",
+  description:
+    "Browse RCW website design examples for cafes, mechanics, florists, and healthcare businesses, with links to each live project.",
+  alternates: { canonical: "/work" },
+};
+
 const projects: Project[] = [
   {
     name: "Corner Coffee Co.",

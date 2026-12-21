@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About RCW and Its Website Development Approach",
+  description:
+    "Meet the Cape Town developer behind RCW and learn how custom websites are planned, built, and supported for local businesses.",
+  alternates: { canonical: "/about" },
+};
+
 export default function AboutPage() {
   return (
     <section className="container-page py-20 max-w-2xl">

@@ -28,8 +28,25 @@ const services = [
 
 export default function ServicesPage() {
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Custom website design and development",
+            serviceType: "Website design and development",
+            description:
+              "Custom websites, e-commerce, booking and contact forms, and ongoing support for local businesses.",
+            provider: { "@id": "https://www.rcwonline.co.za/#organization" },
+            areaServed: { "@type": "Country", name: "South Africa" },
+            url: "https://www.rcwonline.co.za/services",
+          }),
+        }}
+      />
     <section className="container-page py-20">
-      <h1 className="text-4xl font-bold mb-4 text-center">Services</h1>
+      <h1 className="text-4xl font-bold mb-4 text-center">Website Design and Development Services</h1>
       <p className="text-[var(--color-muted)] max-w-lg mb-12 text-center mx-auto">
         Everything below can be mixed and matched to fit your budget use the
         budget slider on the home page to see what fits.
@@ -55,5 +72,6 @@ export default function ServicesPage() {
         Get a quote
       </a>
     </section>
+    </>
   );
 }

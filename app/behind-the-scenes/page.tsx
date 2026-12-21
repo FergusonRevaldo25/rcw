@@ -5,7 +5,7 @@ import MiniTerminal from "@/components/MiniTerminal";
 import ProjectTimeline from "@/components/Projecttimeline";
 
 export const metadata: Metadata = {
-  title: "Behind the Scenes",
+  title: "How RCW Builds and Deploys Websites",
   description:
     "How an RCW site actually gets built — the real code, infrastructure, and tooling behind every project.",
   alternates: { canonical: "/behind-the-scenes" },

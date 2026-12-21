@@ -5,7 +5,7 @@ import path from "path";
 import ClientCard from "@/components/ClientCard";
 
 export const metadata: Metadata = {
-  title: "Clients",
+  title: "Websites Built for RCW Clients",
   description:
     "Real websites RCW has built for real clients — see the live sites for Retreat RFC and Hope Rugby Academy.",
   alternates: { canonical: "/clients" },
