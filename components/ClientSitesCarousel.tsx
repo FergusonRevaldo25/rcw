@@ -1,36 +1,22 @@
 "use client";
 
-import { FanCarousel } from "@/components/ui/card-fan-carousel";
+import { useState } from "react";
 
 type Slide = {
   id: string;
   clientName: string;
   category: string;
-  // "live" = a real site you control, safe to embed via iframe.
-// "demo" = no real deployed site yet, rendered as a static card.
-// "static" = a real client project with an external site that cannot be
-// previewed reliably inside an iframe, so show a branded card and direct link.
-  kind: "live" | "demo" | "static";
-  url?: string;
+  description: string;
+  kind: "live" | "static";
+  url: string;
 };
 
-// Real clients go first. Add more entries here as you launch new sites —
-// the carousel adjusts automatically to however many are in this array.
-//
-// IMPORTANT: only use kind: "live" for sites you actually deployed and
-// control (Vercel/Netlify builds allow embedding by default). Do NOT point
-// "live" at someone else's website — most real-world sites send a
-// Content-Security-Policy `frame-ancestors` or X-Frame-Options header that
-// blocks embedding outright, and the browser will refuse to render it (the
-// card goes blank, or the console shows a "violates ... frame-ancestors"
-// error). That's the site's own security setting, not a bug here. For
-// anything without a live URL yet, use kind: "demo". For a real external
-// client site that cannot be embedded, use kind: "static".
 const SLIDES: Slide[] = [
   {
     id: "retreat-rfc",
     clientName: "Retreat RFC",
-    category: "Rugby club · full website (live client)",
+    category: "Rugby club · client website",
+    description: "A full website for a local rugby club, with the club information and updates supporters need.",
     kind: "live",
     url: "https://retreatrfc-full.vercel.app/",
   },
@@ -38,6 +24,7 @@ const SLIDES: Slide[] = [
     id: "avora-travel",
     clientName: "Avora Travel",
     category: "Travel · client website",
+    description: "A travel website created for Avora Travel. Open the site to explore the live experience.",
     kind: "static",
     url: "https://www.avoratravel.co.za/",
   },
@@ -45,153 +32,150 @@ const SLIDES: Slide[] = [
     id: "cpi-performance",
     clientName: "CPI Performance",
     category: "Business website · client project",
+    description: "A custom website built to present CPI Performance and its services.",
     kind: "live",
     url: "https://cpi-performance.vercel.app/",
   },
   {
     id: "corner-coffee",
     clientName: "Corner Coffee Co.",
-    category: "Coffee shop · menu & ordering (sample site)",
+    category: "Coffee shop · sample website",
+    description: "A cafe concept with a welcoming menu and a simple way for customers to order.",
     kind: "live",
     url: "https://corner-coffee-silk.vercel.app/",
   },
   {
     id: "atlas-auto",
     clientName: "Atlas Auto Repair",
-    category: "Mechanic · service booking (sample site)",
+    category: "Mechanic · sample website",
+    description: "A repair shop concept that helps drivers understand services and request a booking.",
     kind: "live",
     url: "https://atlas-auto-repair.vercel.app/",
   },
   {
     id: "bloom-and-co",
     clientName: "Bloom & Co Florist",
-    category: "Florist · online ordering (sample site)",
+    category: "Florist · sample website",
+    description: "A florist concept with a visual product catalogue and an online ordering journey.",
     kind: "live",
     url: "https://bloom-and-co-rho.vercel.app/",
   },
   {
     id: "riverside-dental",
     clientName: "Riverside Dental",
-    category: "Dentist · treatment booking (sample site)",
+    category: "Dentist · sample website",
+    description: "A dental practice concept that introduces treatments and makes it easy to request an appointment.",
     kind: "live",
     url: "https://riverside-dental-one.vercel.app/",
   },
 ];
 
 export default function ClientSitesCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "previous">("next");
+  const active = SLIDES[activeIndex];
+
+  function goTo(nextIndex: number, nextDirection: "next" | "previous") {
+    setDirection(nextDirection);
+    setActiveIndex((nextIndex + SLIDES.length) % SLIDES.length);
+  }
+
   return (
-    <section className="container-page py-20 border-t border-black/10 overflow-x-hidden">
-      <div className="mb-10">
-        <h2 className="text-3xl font-bold">Sites we&apos;ve built</h2>
+    <section className="container-page border-t border-black/10 py-20">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-2 text-sm uppercase tracking-widest text-[var(--color-muted)]">Client work and concepts</p>
+          <h2 className="text-3xl font-bold md:text-4xl">Sites we&apos;ve built</h2>
+        </div>
+        <p className="max-w-sm text-sm text-[var(--color-muted)]">
+          One project at a time. Explore the preview, see what it does, or open the full website.
+        </p>
       </div>
 
-      <FanCarousel
-        items={SLIDES}
-        cardWidth={340}
-        cardHeight={210}
-        autoplayMs={0}
-        ariaLabel={(slide) => slide.clientName}
-        caption={(slide) => (
-          <>
-            <p className="font-semibold">{slide.clientName}</p>
-            <p className="text-sm text-[var(--color-muted)]">
-              {slide.category}
-            </p>
-            {slide.kind === "static" && slide.url && (
+      <div className="client-showcase-perspective mx-auto max-w-5xl">
+        <article
+          key={active.id}
+          aria-live="polite"
+          className={`client-showcase-card gradient-ring overflow-hidden rounded-2xl bg-[var(--color-bg-raised)] p-1.5 shadow-2xl client-showcase-enter-${direction}`}
+        >
+          <div className="overflow-hidden rounded-xl bg-[var(--color-bg)]">
+            <div className="relative aspect-[16/9] min-h-56 overflow-hidden bg-[#161616] md:min-h-0">
+              {active.kind === "live" ? (
+                <iframe
+                  key={active.id}
+                  src={active.url}
+                  title={`${active.clientName} website preview`}
+                  loading="lazy"
+                  scrolling="no"
+                  className="absolute inset-0 h-full w-full border-0 bg-white"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1d2845] via-[#345269] to-[#bd8964] p-6 text-white md:p-10">
+                  <div aria-hidden="true" className="absolute -right-12 -top-24 h-80 w-80 rounded-full border border-white/20" />
+                  <div aria-hidden="true" className="absolute -right-2 -top-16 h-64 w-64 rounded-full border border-white/20" />
+                  <p className="relative text-xs uppercase tracking-[0.25em] text-white/75">Travel · client website</p>
+                  <div className="relative max-w-lg">
+                    <p className="text-3xl font-bold md:text-5xl">Avora Travel</p>
+                    <p className="mt-3 max-w-md text-sm text-white/85 md:text-base">A website designed to help travellers explore the services and plan their next journey.</p>
+                    <p className="mt-5 text-xs uppercase tracking-widest text-white/60">Open the live site to explore</p>
+                  </div>
+                </div>
+              )}
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-1 gradient-accent" aria-hidden="true" />
+            </div>
+
+            <div className="grid gap-5 p-5 md:grid-cols-[1fr_auto] md:items-center md:p-7">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-[var(--color-muted)]">{active.category}</p>
+                <h3 className="mt-1 text-2xl font-bold md:text-3xl">{active.clientName}</h3>
+                <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">{active.description}</p>
+              </div>
               <a
-                href={slide.url}
+                href={active.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-block text-sm font-semibold underline underline-offset-4"
+                className="btn-primary inline-flex w-fit items-center justify-center"
               >
-                Open Avora Travel ↗
+                Open full website ↗
               </a>
-            )}
-          </>
-        )}
-        renderCard={(slide, _index, isActive) => {
-          // Only the active card actually loads its iframe. With 7 live
-          // sites in this list, mounting all of them at once (regardless
-          // of which one is showing) was the single biggest contributor
-          // to page weight — each inactive card used to fetch an entire
-          // separate website nobody was looking at yet.
-          if (slide.kind === "live" && slide.url) {
-            return (
-              <div className="relative w-full h-full bg-[var(--color-bg-raised)] flex items-center justify-center">
-                {isActive ? (
-                  <>
-                    {/* Rendered at 2.5x size then scaled to 40% so the
-                        preview shows the whole page layout, not a
-                        zoomed-in corner. */}
-                    <iframe
-                      src={slide.url}
-                      title={slide.clientName}
-                      loading="lazy"
-                      scrolling="no"
-                      style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "250%",
-                        height: "250%",
-                        border: 0,
-                        transform: "scale(0.4)",
-                        transformOrigin: "0 0",
-                        pointerEvents: "none",
-                      }}
-                    />
-                    <a
-                      href={slide.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${slide.clientName} in a new tab`}
-                      className="absolute inset-0"
-                    />
-                  </>
-                ) : (
-                  // No network request at all until this card becomes
-                  // active — just the name, so the fan still reads fine
-                  // while scrolled past.
-                  <p className="text-sm font-medium text-[var(--color-muted)] px-4 text-center">
-                    {slide.clientName}
-                  </p>
-                )}
-              </div>
-            );
-          }
-
-          if (slide.kind === "static") {
-            return (
-              <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1d2845] via-[#345269] to-[#bd8964] p-5 text-white">
-                <div aria-hidden="true" className="absolute -right-10 -top-16 h-48 w-48 rounded-full border border-white/20" />
-                <div aria-hidden="true" className="absolute -right-4 -top-10 h-36 w-36 rounded-full border border-white/20" />
-                <span className="relative text-[10px] uppercase tracking-[0.2em] text-white/75">Travel · client website</span>
-                <div className="relative">
-                  <p className="text-xl font-semibold">Avora Travel</p>
-                  <p className="mt-1 text-xs text-white/80">Live preview unavailable in this card</p>
-                </div>
-              </div>
-            );
-          }
-
-          // Static placeholder for demo entries with no live site yet.
-          return (
-            <div className="relative w-full h-full bg-[var(--color-bg-raised)] flex flex-col justify-end p-5 overflow-hidden">
-              <span
-                className="gradient-accent absolute top-0 left-0 right-0 h-1.5"
-                aria-hidden="true"
-              />
-              <span className="absolute top-4 right-4 text-[10px] uppercase tracking-wide text-[var(--color-muted)] border border-black/10 rounded-full px-2 py-0.5">
-                Demo
-              </span>
-              <p className="font-semibold">{slide.clientName}</p>
-              <p className="text-sm text-[var(--color-muted)]">
-                {slide.category}
-              </p>
             </div>
-          );
-        }}
-      />
+          </div>
+        </article>
+      </div>
+
+      <div className="mx-auto mt-6 flex max-w-5xl items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={() => goTo(activeIndex - 1, "previous")}
+          aria-label="Previous website"
+          className="flex min-h-11 items-center gap-2 rounded-full border border-black/15 px-4 text-sm font-semibold transition hover:border-[var(--color-magenta)]"
+        >
+          <span aria-hidden="true">←</span><span className="hidden sm:inline">Previous</span>
+        </button>
+
+        <div className="flex flex-wrap items-center justify-center gap-2" aria-label={`Website ${activeIndex + 1} of ${SLIDES.length}`}>
+          {SLIDES.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => goTo(index, index >= activeIndex ? "next" : "previous")}
+              aria-label={`Show ${slide.clientName}`}
+              aria-current={index === activeIndex ? "true" : undefined}
+              className={`h-2.5 rounded-full transition-all ${index === activeIndex ? "w-7 gradient-accent" : "w-2.5 bg-black/20 hover:bg-black/40"}`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => goTo(activeIndex + 1, "next")}
+          aria-label="Next website"
+          className="flex min-h-11 items-center gap-2 rounded-full border border-black/15 px-4 text-sm font-semibold transition hover:border-[var(--color-magenta)]"
+        >
+          <span className="hidden sm:inline">Next</span><span aria-hidden="true">→</span>
+        </button>
+      </div>
     </section>
   );
 }
