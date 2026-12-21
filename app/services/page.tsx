@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Custom Website Packages and Services for Small Businesses",
   description:
     "Website design, e-commerce, ongoing support, and more — see exactly what's included at every RCW budget level.",
   alternates: { canonical: "/services" },

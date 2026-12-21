@@ -201,6 +201,7 @@ export default function ContactPage() {
             </div>
           )}
 
+          <h2 className="mb-5 text-xl font-bold">Your project details</h2>
           <form ref={formRef} className="space-y-5">
             {/* Honeypot field — hidden from real users, bots (and
                 unfortunately some autofill tools) fill it in. Checked

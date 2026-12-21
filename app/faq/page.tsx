@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Website Design, Pricing, and Support FAQs",
+  title: "Website Pricing, Timelines, and Support FAQs",
   description:
     "Answers to common questions about pricing, timelines, hosting, and how the RCW website process works.",
   alternates: { canonical: "/faq" },

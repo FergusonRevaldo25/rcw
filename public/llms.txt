@@ -1,0 +1,21 @@
+# RCW
+
+> RCW is a Cape Town website design and development studio building custom websites for South African businesses.
+
+## Services
+
+- Custom business websites: https://www.rcwonline.co.za/services
+- Website starting packages: https://www.rcwonline.co.za/services
+- Client work: https://www.rcwonline.co.za/clients
+- Website portfolio and sample projects: https://www.rcwonline.co.za/work
+- Website launch, domain, and hosting information: https://www.rcwonline.co.za/launch
+- Request a quote: https://www.rcwonline.co.za/contact
+
+## About
+
+- About RCW: https://www.rcwonline.co.za/about
+- Frequently asked questions: https://www.rcwonline.co.za/faq
+- Privacy policy: https://www.rcwonline.co.za/privacy-policy
+- Terms of service: https://www.rcwonline.co.za/terms-of-service
+
+RCW works directly with clients to agree the website scope, price, timeline, and any third-party costs in writing before work begins. Package prices shown on the site are starting prices.

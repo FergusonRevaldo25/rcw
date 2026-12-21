@@ -47,6 +47,7 @@ export default function DirectoryPage() {
         seen.
       </p>
 
+      <h2 className="mb-5 text-2xl font-bold">Independent web developers and studios</h2>
       {ENTRIES.length === 0 ? (
         <div className="rounded-xl border-2 border-dashed border-black/15 p-12 text-center">
           <p className="font-semibold">No listings yet</p>
@@ -79,6 +80,8 @@ export default function DirectoryPage() {
                 <img
                   src={entry.screenshotUrl}
                   alt={`Screenshot of ${entry.devName}'s work`}
+                  width={800}
+                  height={600}
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
                   loading="lazy"
                 />

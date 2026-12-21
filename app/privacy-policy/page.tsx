@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "RCW Privacy Policy",
+  title: "Website Privacy and Personal Information Policy",
   description: "How RCW collects, uses, and protects your information.",
   alternates: { canonical: "/privacy-policy" },
 };

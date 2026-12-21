@@ -6,13 +6,15 @@ import Image from "next/image";
 type Props = {
   src: string;
   alt: string;
+  width: number;
+  height: number;
   className?: string;
   sizes?: string;
 };
 
 // Drifts vertically AND zooms in as the section centers in the viewport —
 // more of a cinematic title-card reveal than a subtle background drift.
-export default function ParallaxImage({ src, alt, className, sizes }: Props) {
+export default function ParallaxImage({ src, alt, width, height, className, sizes }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
   const [scale, setScale] = useState(1.15);
@@ -66,6 +68,8 @@ export default function ParallaxImage({ src, alt, className, sizes }: Props) {
           src={src}
           alt={alt}
           fill
+          width={width}
+          height={height}
           sizes={sizes ?? "100vw"}
           className="object-cover"
         />

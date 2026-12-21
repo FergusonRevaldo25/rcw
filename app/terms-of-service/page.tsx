@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "RCW Terms of Service",
+  title: "Website Design and Development Terms of Service",
   description: "The terms that apply when you work with RCW.",
   alternates: { canonical: "/terms-of-service" },
 };

@@ -44,6 +44,8 @@ export default function RcwLabPage() {
                   src="/macot (15).png"
                   alt="The Builder — RCW's character"
                   fill
+                  width={928}
+                  height={1120}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-contain"
                 />
@@ -121,6 +123,8 @@ export default function RcwLabPage() {
           <ParallaxImage
             src="/macot (11).png"
             alt="2013 Toyota 86"
+            width={960}
+            height={1072}
             className="absolute inset-0 h-full w-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -198,6 +202,8 @@ export default function RcwLabPage() {
                 src="/macot (14).png"
                 alt="Your standards, your vision, your build"
                 fill
+                width={928}
+                height={1120}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
@@ -241,6 +247,8 @@ export default function RcwLabPage() {
                   src="/macot (13).png"
                   alt="Original artwork"
                   fill
+                  width={928}
+                  height={1120}
                   sizes="(min-width: 640px) 50vw, 100vw"
                   className="object-cover"
                 />

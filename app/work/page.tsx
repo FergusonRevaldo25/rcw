@@ -46,6 +46,7 @@ export default function WorkPage() {
         "Standard Boring Templates I know , why dont you make them better?"
       </p>
 
+      <h2 className="mb-5 text-2xl font-bold">Website examples</h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {projects.map((project) => (
           <a

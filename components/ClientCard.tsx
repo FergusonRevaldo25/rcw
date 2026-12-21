@@ -135,6 +135,8 @@ export default function ClientCard({
                   src={screenshot}
                   alt={`Screenshot of the ${name} website`}
                   fill
+                  width={1200}
+                  height={750}
                   sizes="(min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />

@@ -29,7 +29,7 @@ export default function TopRightMascotPeek() {
       <div className="relative w-60 md:w-100">
         <Image
           src="/mascot (6).png"
-          alt=""
+          alt="RCW mascot peeking into view"
           aria-hidden="true"
           width={865}
           height={1092}

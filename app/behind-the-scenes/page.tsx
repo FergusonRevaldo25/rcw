@@ -171,9 +171,11 @@ export default function BehindTheScenesPage() {
             <div className="relative w-40 sm:w-45 lg:w-80 aspect-[865/1092]">
               <Image
                 src="/mascot-7.png"
-                alt=""
+                alt="RCW mascot character"
                 aria-hidden="true"
                 fill
+                width={1152}
+                height={1366}
                 sizes="(min-width: 1024px) 224px, 192px"
                 className="object-contain object-bottom"
               />

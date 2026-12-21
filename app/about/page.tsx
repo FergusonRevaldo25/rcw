@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About RCW and Its Website Development Approach",
+  title: "About RCW, a Cape Town Website Design Studio",
   description:
     "Meet the Cape Town developer behind RCW and learn how custom websites are planned, built, and supported for local businesses.",
   alternates: { canonical: "/about" },
@@ -11,6 +11,7 @@ export default function AboutPage() {
   return (
     <section className="container-page py-20 max-w-2xl">
       <h1 className="text-4xl font-bold mb-6">About RCW</h1>
+      <h2 className="text-2xl font-bold mb-3">A small studio for local businesses</h2>
       <p className="text-[var(--color-muted)] mb-4">
         RCW is a one-person operation(mine). I build custom websites for local
         businesses: the kind that live or die on whether a customer can find
