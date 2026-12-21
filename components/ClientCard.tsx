@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type ClientCardProps = {
   name: string;
@@ -27,10 +27,18 @@ export default function ClientCard({
   // loading them up-front would tank this page for mobile visitors.
   const [live, setLive] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [previewFailed, setPreviewFailed] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+
+  useEffect(() => {
+    if (!live || loaded) return;
+    const timeout = window.setTimeout(() => setPreviewFailed(true), 10000);
+    return () => window.clearTimeout(timeout);
+  }, [live, loaded]);
 
   function openPreview() {
     setLoaded(false);
+    setPreviewFailed(false);
     setLive(true);
     setHasOpened(true);
   }
@@ -56,13 +64,30 @@ export default function ClientCard({
         <div className="relative aspect-[16/10] overflow-hidden bg-black/5">
           {live ? (
             <>
-              {!loaded && (
+              {!loaded && !previewFailed && (
                 <span
                   role="status"
                   className="absolute inset-0 flex items-center justify-center text-sm text-[var(--color-muted)]"
                 >
                   Loading preview…
                 </span>
+              )}
+
+              {previewFailed && !loaded && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[var(--color-bg-raised)] p-6 text-center">
+                  <p className="font-semibold">Preview isn&apos;t available here</p>
+                  <p className="text-sm text-[var(--color-muted)]">
+                    The website may block embedded previews. Open it directly to see the full site.
+                  </p>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary mt-1"
+                  >
+                    Open live website ↗
+                  </a>
+                </div>
               )}
 
               {/* Rendered at 2.5x size then scaled to 40%, so the preview
@@ -74,7 +99,11 @@ export default function ClientCard({
                 title={`Live preview of ${name}`}
                 scrolling="no"
                 sandbox="allow-scripts allow-same-origin"
-                onLoad={() => setLoaded(true)}
+                onLoad={() => {
+                  setLoaded(true);
+                  setPreviewFailed(false);
+                }}
+                onError={() => setPreviewFailed(true)}
                 style={{
                   position: "absolute",
                   top: 0,
@@ -85,7 +114,7 @@ export default function ClientCard({
                   transform: "scale(0.4)",
                   transformOrigin: "0 0",
                   pointerEvents: "none",
-                  opacity: loaded ? 1 : 0,
+                  opacity: loaded && !previewFailed ? 1 : 0,
                   transition: "opacity 300ms ease",
                 }}
               />

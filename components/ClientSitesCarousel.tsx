@@ -88,6 +88,7 @@ export default function ClientSitesCarousel() {
         items={SLIDES}
         cardWidth={340}
         cardHeight={210}
+        autoplayMs={0}
         ariaLabel={(slide) => slide.clientName}
         caption={(slide) => (
           <>
