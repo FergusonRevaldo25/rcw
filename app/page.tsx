@@ -1,4 +1,5 @@
 import HeroBanner from "@/components/HeroBanner";
+import BudgetBar from "@/components/BudgetBar";
 import BuildDemo from "@/components/BuildDemo";
 import ClientSitesCarousel from "@/components/ClientSitesCarousel";
 import ProcessSteps from "@/components/ProcessSteps";
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <HeroBanner />
+      <BudgetBar />
       <BuildDemo />
       <ClientSitesCarousel />
       <ProcessSteps />

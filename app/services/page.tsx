@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Custom Website Packages and Services for Small Businesses",
   description:
-    "Website design, e-commerce, ongoing support, and more — see exactly what's included at every RCW budget level.",
+    "Compare four clear website packages, starting prices, payment options, timelines, and inclusions for your business.",
   alternates: { canonical: "/services" },
 };
 
@@ -33,25 +33,34 @@ export default function ServicesPage() {
           Pick the closest starting point. We talk through what your business needs, then send a written quote listing the pages, features, timing, and full price. You approve that plan before any build work starts.
         </p>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {[
-            { title: "Starter website", price: "From R5,000", body: "A one-page site with your services, contact details, WhatsApp link, and a design that works on phones and computers." },
-            { title: "Business website", price: "From R12,000", body: "Up to five pages, a contact form, and space for services, photos, testimonials, or a map." },
-            { title: "Booking or online shop", price: "From R22,000", body: "A booking flow or starter shop. We confirm the tools, payment costs, and exact scope in your quote." },
+            { title: "Launch Card", price: "From R1,000", timing: "3–5 days", body: "One simple page using an RCW layout, with your name or logo, introduction, colours, supplied photos, services and prices, WhatsApp button, and Google Maps location link. Includes one round of small edits." },
+            { title: "Starter", price: "From R5,000", timing: "1–2 weeks", body: "A custom, mobile-ready one-page website with contact form, WhatsApp button, basic Google setup, and one round of edits." },
+            { title: "Business", price: "From R12,000", timing: "2–4 weeks", body: "Up to five custom pages, contact and quote forms, WhatsApp, Google setup, and two rounds of edits." },
+            { title: "Booking or Shop", price: "From R22,000", timing: "4–6 weeks", body: "Custom pages with an online booking calendar or product shop, payment setup, and a training walkthrough. Paid provider fees are separate." },
           ].map((offer) => (
-            <article key={offer.title} className="gradient-ring rounded-2xl bg-[var(--color-bg-raised)] p-6">
-              <h2 className="text-xl font-bold">{offer.title}</h2>
+            <article key={offer.title} className={`rounded-2xl p-6 ${offer.title === "Business" ? "gradient-ring bg-[#211522] text-white" : "border border-black/10 bg-[var(--color-bg-raised)]"}`}>
+              <h2 className="text-xl font-bold">{offer.title}{offer.title === "Business" && <span className="ml-2 inline-block rounded-full gradient-accent px-2 py-1 align-middle text-[9px] text-white">MOST CHOSEN</span>}</h2>
               <p className="mt-2 text-2xl font-bold gradient-text">{offer.price}</p>
-              <p className="mt-3 text-sm text-[var(--color-muted)]">{offer.body}</p>
+              <p className={`mt-1 text-xs ${offer.title === "Business" ? "text-white/60" : "text-[var(--color-muted)]"}`}>One-time build · ready in {offer.timing}</p>
+              <p className={`mt-3 text-sm ${offer.title === "Business" ? "text-white/75" : "text-[var(--color-muted)]"}`}>{offer.body}</p>
             </article>
           ))}
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-black/10 bg-[var(--color-bg-raised)] p-5 md:p-6">
+          <h2 className="text-xl font-bold mb-2">Start your Starter site for R1,000 today</h2>
+          <p className="text-sm text-[var(--color-muted)]">
+            Pay R1,000 to begin, then four monthly payments of R1,000. Your site stays live while payments are up to date. You own the website once it&apos;s fully paid. Domain and hosting are billed separately.
+          </p>
         </div>
 
         <div className="mt-16 grid gap-10 md:grid-cols-2">
           <section>
             <h2 className="text-2xl font-bold mb-3">What every project includes</h2>
             <ul className="space-y-2 text-sm text-[var(--color-muted)]">
-              <li>• A custom design for your business</li>
+              <li>• A written plan showing the agreed pages and features</li>
               <li>• A layout that works on phones, tablets, and computers</li>
               <li>• Help connecting your chosen website address</li>
               <li>• A preview for you to check before launch</li>
@@ -67,7 +76,7 @@ export default function ServicesPage() {
           <section>
             <h2 className="text-2xl font-bold mb-3">How payment works</h2>
             <p className="text-sm text-[var(--color-muted)]">
-              For standard projects, pay 50% after approving the written quote to book the work. Pay the remaining 50% after reviewing the finished site and before it goes live. Larger projects may use different milestones, shown in the quote.
+              For standard projects, pay 50% after approving the written quote to book the work and 50% after reviewing the finished site, before launch. The Starter payment plan is R1,000 to begin followed by four monthly payments of R1,000. Its site remains live while payments are current. Ownership transfers after full payment. Other milestone arrangements are written in your quote.
             </p>
           </section>
           <section>

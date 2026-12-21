@@ -71,6 +71,9 @@ export default function ContactPage() {
         "--- Package starting point ---",
         `From ${formatRand(budget!)} — ${tierLabel}`,
       );
+      if (formData.get("starterPaymentPlan") === "yes") {
+        lines.push("Payment request: Starter R1,000 today + four monthly payments of R1,000");
+      }
       if (budgetFeatures.length > 0) {
         lines.push("Included at this budget:");
         budgetFeatures.forEach((f) => lines.push(`  • ${f}`));
@@ -218,6 +221,20 @@ export default function ContactPage() {
               style={{ display: "none" }}
               aria-hidden="true"
             />
+
+            {hasBudgetSelection && tierLabel === "Starter" && (
+              <label className="flex items-start gap-3 rounded-xl border border-black/10 bg-[var(--color-bg-raised)] p-4 text-sm">
+                <input
+                  type="checkbox"
+                  name="starterPaymentPlan"
+                  value="yes"
+                  className="mt-0.5 accent-[var(--color-magenta)]"
+                />
+                <span>
+                  I&apos;d like to ask about paying R1,000 to begin, then four monthly payments of R1,000. Domain and hosting are separate.
+                </span>
+              </label>
+            )}
 
             <div>
               <label htmlFor="name" className="block text-sm mb-1.5">

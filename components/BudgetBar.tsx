@@ -1,52 +1,62 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { useSiteConfig } from "@/lib/site-config";
 
 const PACKAGES = [
   {
-    price: 5000,
-    name: "Starter",
-    fit: "For a new or small business that needs a clear online home.",
-    pages: "One-page website",
+    name: "Launch Card",
+    price: 1000,
+    timing: "3–5 days",
+    fit: "For a side business that needs one clean link to share on WhatsApp, Instagram, and Facebook.",
     features: [
-      "Custom look using your business colours",
-      "Works on phones, tablets, and computers",
-      "Contact details and WhatsApp link",
-      "Key information set up so Google can understand your business",
-      "Help connecting your domain",
+      "One simple page using an RCW layout",
+      "Your logo or business name, short introduction, colours, and supplied photos",
+      "Your services and prices",
+      "WhatsApp button and Google Maps location link",
+      "One round of small edits",
     ],
-    timing: "Usually 1–2 weeks",
   },
   {
-    price: 12000,
-    name: "Business",
-    fit: "For a business that needs room to explain its services and build trust.",
-    pages: "Up to five pages",
+    name: "Starter",
+    price: 5000,
+    timing: "1–2 weeks",
+    fit: "For a small business ready for a custom website that brings in calls and messages.",
     features: [
-      "Everything in Starter",
-      "Contact form sent to your email",
-      "Services, testimonials, or photo gallery",
-      "Google Maps, if useful for your business",
-      "Each page labelled clearly for Google and people sharing your site",
+      "Custom one-page website with sections for your business",
+      "Works on phones, tablets, and computers",
+      "Contact form sent to your email and WhatsApp button",
+      "Basic Google setup",
+      "One round of edits after you review the preview",
     ],
-    timing: "Usually 2–4 weeks",
+    paymentPlan: true,
+  },
+  {
+    name: "Business",
+    price: 12000,
+    timing: "2–4 weeks",
+    fit: "For a growing business that needs room to explain its services and build trust.",
+    features: [
+      "Up to five custom pages: Home, About, Services, Work, and Contact",
+      "Works on phones, tablets, and computers",
+      "Contact and quote forms, plus WhatsApp",
+      "Google visibility setup",
+      "Two rounds of edits after you review the previews",
+    ],
     popular: true,
   },
   {
+    name: "Booking or Shop",
     price: 22000,
-    name: "Booking or shop",
-    fit: "For a business that needs customers to book or buy online.",
-    pages: "Custom page count and features",
+    timing: "4–6 weeks",
+    fit: "For a business that wants customers to book appointments or buy online.",
     features: [
-      "A booking flow or starter online shop",
-      "Payments or booking tools where required",
-      "Customer emails for key actions, if scoped",
-      "A written plan for any extra systems needed",
-      "Final features and price agreed before work",
+      "Custom page count to suit your business",
+      "Online booking calendar or product shop",
+      "Payment setup with a provider such as Yoco or PayFast",
+      "Booking or order emails, where supported by the chosen service",
+      "A training walkthrough so you know how to use your site",
     ],
-    timing: "Usually 4–6 weeks",
   },
 ];
 
@@ -56,133 +66,100 @@ function formatRand(value: number) {
 
 export default function BudgetBar() {
   const { tierLabel, update } = useSiteConfig();
-  const [activeIndex, setActiveIndex] = useState(() => {
-    const savedIndex = PACKAGES.findIndex((pkg) => pkg.name === tierLabel);
-    return savedIndex >= 0 ? savedIndex : 0;
-  });
-  const activePackage = PACKAGES[activeIndex];
-  const selected = tierLabel === activePackage.name;
 
   function choosePackage(pkg: (typeof PACKAGES)[number]) {
-    update({
-      budget: pkg.price,
-      tierLabel: pkg.name,
-      budgetFeatures: [pkg.pages, ...pkg.features],
-    });
+    update({ budget: pkg.price, tierLabel: pkg.name, budgetFeatures: pkg.features });
   }
 
   return (
-    <div className="gradient-ring rounded-2xl bg-[var(--color-bg-raised)] p-6 md:p-8">
-      <div className="mb-5">
-        <p className="text-sm text-[var(--color-muted)]">Simple starting prices</p>
-        <h2 className="mt-1 text-2xl font-bold">Choose the closest fit</h2>
-        <p className="mt-2 text-sm text-[var(--color-muted)]">
-          One-time build prices. Your written quote confirms the full price and what you get before you pay.
+    <section id="packages" className="container-page py-14 md:py-20">
+      <div className="mb-8 max-w-3xl">
+        <p className="text-sm font-semibold uppercase tracking-widest gradient-text">Simple starting prices</p>
+        <h2 className="mt-2 text-3xl font-bold md:text-4xl">Choose what fits your business</h2>
+        <p className="mt-3 text-[var(--color-muted)]">
+          Choose the option that fits your budget today. Your written quote confirms the exact total and what&apos;s included before you pay.
         </p>
       </div>
 
-      <div
-        className="overflow-hidden rounded-xl"
-        aria-roledescription="carousel"
-        aria-label="Website starting packages"
-      >
-        <div
-          className="flex transition-transform duration-300 ease-out motion-reduce:transition-none"
-          style={{ transform: `translateX(-${activeIndex * (100 / PACKAGES.length)}%)`, width: `${PACKAGES.length * 100}%` }}
-        >
-          {PACKAGES.map((pkg) => (
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {PACKAGES.map((pkg) => {
+          const selected = tierLabel === pkg.name;
+          const isBusiness = pkg.name === "Business";
+
+          return (
             <article
               key={pkg.name}
-              aria-label={`${pkg.name} package`}
-              aria-roledescription="slide"
-              className="w-1/3 shrink-0 rounded-xl border border-black/10 bg-[var(--color-bg)] p-4"
+              className={`relative flex flex-col rounded-2xl p-5 text-white shadow-xl ${
+                isBusiness
+                  ? "gradient-ring bg-[#211522] shadow-[0_0_30px_rgba(225,48,108,0.2)]"
+                  : "border border-white/10 bg-[#17151b]"
+              } ${selected ? "ring-2 ring-[var(--color-magenta)]" : ""}`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-semibold">{pkg.name}</h3>
-                    {pkg.popular && (
-                      <span className="rounded-full gradient-accent px-2 py-0.5 text-[10px] font-semibold text-white">
-                        MOST CHOSEN
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-xs text-[var(--color-muted)]">{pkg.fit}</p>
-                </div>
-                <p className="whitespace-nowrap text-sm font-bold">From {formatRand(pkg.price)}</p>
+              {pkg.popular && (
+                <span className="absolute -top-3 left-5 rounded-full gradient-accent px-3 py-1 text-[10px] font-bold tracking-wide">
+                  MOST CHOSEN
+                </span>
+              )}
+
+              <div className="mb-3 flex items-start justify-between gap-2">
+                <h3 className="text-xl font-bold">{pkg.name}</h3>
+                {isBusiness && <span className="h-2.5 w-2.5 shrink-0 rounded-full gradient-accent shadow-[0_0_14px_rgba(225,48,108,0.8)]" aria-hidden="true" />}
               </div>
+              <p className="text-2xl font-bold">From {formatRand(pkg.price)}</p>
+              <p className="mt-1 text-xs text-white/60">One-time build · ready in {pkg.timing}</p>
+              {pkg.paymentPlan && (
+                <p className="mt-2 inline-flex w-fit rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-white">
+                  Or R1,000 × 5 months
+                </p>
+              )}
 
-              <p className="mt-3 text-sm font-medium">{pkg.pages}</p>
-              <p className="mt-1 text-xs text-[var(--color-muted)]">Usually ready in {pkg.timing.replace("Usually ", "")}, once we have your information and approval.</p>
+              <p className="mt-4 min-h-12 text-sm text-white/75">{pkg.fit}</p>
 
-              <details className="mt-3 text-sm">
-                <summary className="w-fit cursor-pointer font-medium underline decoration-black/30 underline-offset-4">
-                  See what’s included
+              <details className="mt-3 border-t border-white/10 pt-3 text-sm">
+                <summary className="w-fit cursor-pointer font-semibold text-white underline decoration-white/40 underline-offset-4">
+                  See what&apos;s included
                 </summary>
-                <ul className="mt-2 space-y-1.5 text-xs text-[var(--color-muted)]">
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-white/75">
                   {pkg.features.map((feature) => (
-                    <li key={feature}>• {feature}</li>
+                    <li key={feature} className="flex gap-2">
+                      <span className="gradient-text" aria-hidden="true">✓</span>
+                      <span>{feature}</span>
+                    </li>
                   ))}
                 </ul>
               </details>
 
               <button
                 type="button"
-                aria-pressed={tierLabel === pkg.name}
+                aria-pressed={selected}
                 onClick={() => choosePackage(pkg)}
-                className="mt-4 min-h-10 rounded-full border border-black/15 px-4 text-sm font-semibold transition-colors hover:border-[var(--color-magenta)]"
+                className={`mt-5 min-h-11 w-full rounded-full px-4 text-sm font-bold transition ${
+                  isBusiness
+                    ? "gradient-accent text-white hover:brightness-110"
+                    : "border border-white/25 text-white hover:border-white/60 hover:bg-white/5"
+                }`}
               >
-                {tierLabel === pkg.name ? "Selected" : "Choose this package"}
+                {selected ? "Package selected" : "Choose this package"}
               </button>
+              {selected && (
+                <Link href="/contact" className="btn-primary mt-3 inline-flex justify-center">
+                  Continue to get a quote
+                </Link>
+              )}
             </article>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          aria-label="Previous package"
-          onClick={() => setActiveIndex((index) => (index + PACKAGES.length - 1) % PACKAGES.length)}
-          className="min-h-10 rounded-full border border-black/15 px-4 text-sm font-medium hover:border-black/30"
-        >
-          ← Previous
-        </button>
-        <div className="flex items-center gap-2" aria-label={`Package ${activeIndex + 1} of ${PACKAGES.length}`}>
-          {PACKAGES.map((pkg, index) => (
-            <button
-              key={pkg.name}
-              type="button"
-              aria-label={`Show ${pkg.name} package`}
-              aria-current={index === activeIndex ? "true" : undefined}
-              onClick={() => setActiveIndex(index)}
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${index === activeIndex ? "gradient-accent" : "bg-black/20"}`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          aria-label="Next package"
-          onClick={() => setActiveIndex((index) => (index + 1) % PACKAGES.length)}
-          className="min-h-10 rounded-full border border-black/15 px-4 text-sm font-medium hover:border-black/30"
-        >
-          Next →
-        </button>
+      <div className="mt-6 rounded-2xl border border-black/10 bg-[var(--color-bg-raised)] p-5 md:p-6">
+        <p className="text-sm text-[var(--color-fg)]">
+          <strong>On a tight budget?</strong> Start your Starter website for <strong>R1,000 today</strong>, then pay the remaining four monthly payments of R1,000. Your site stays live while payments are up to date. You own the finished website once it&apos;s fully paid. Domain and hosting are billed separately.
+        </p>
       </div>
 
-      {selected && (
-        <div className="mt-4 rounded-xl border border-[var(--color-magenta)]/30 bg-[var(--color-bg)] p-4 transition-opacity duration-200">
-          <p className="text-sm font-semibold">{activePackage.name} selected · from {formatRand(activePackage.price)}</p>
-          <p className="mt-1 text-xs text-[var(--color-muted)]">Next, share your contact details and tell us what your business needs. We’ll send you a full written quote.</p>
-          <Link href="/contact" className="btn-primary mt-3 inline-flex">
-            Continue to get a quote
-          </Link>
-        </div>
-      )}
-
-      <p className="mt-5 border-t border-black/10 pt-4 text-xs text-[var(--color-muted)]">
-        Domain renewal, hosting plans, paid booking or payment services, copywriting, photography, and extra features may cost extra. We explain any extra cost before you agree. No monthly care plan is required to request a quote.
+      <p className="mt-4 text-xs text-[var(--color-muted)]">
+        Domain name and yearly renewal, hosting, paid booking or payment tools, copywriting, professional photos, and features outside the agreed plan are quoted separately. We confirm every extra cost before you agree, so there are no surprise bills.
       </p>
-    </div>
+    </section>
   );
 }

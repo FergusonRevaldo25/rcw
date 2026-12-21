@@ -19,14 +19,14 @@ export default function AboutPage() {
       </p>
       <p className="text-[var(--color-muted)] mb-4">
         I got here by building a lot, fast, leaning hard on AI tools to do it.
-        It taught me a lot, and it's part of where my AI and automation skills
+        It taught me a lot, and it&apos;s part of where my AI and automation skills
         come from but it also taught me something more important: most business
         owners can feel the difference between a site that was actually built
         for them and one that was generated and dressed up to look custom. That
-        gap is exactly why RCW exists. Every site I build is planned and
-        hand-coded with real intention I know what's going where, why it's
-        there, and what needs to change as your business grows. Nothing here is
-        a shortcut wearing a nice coat.
+        gap is exactly why RCW exists. The Launch Card uses a reusable RCW
+        layout to keep the entry price low. Other packages are planned around
+        the business and custom-built, with care given to what each page needs
+        to help customers do.
       </p>
       <p className="text-[var(--color-muted)] mb-4">
         I completed my NQF 5 in Information Technology – Software Development at

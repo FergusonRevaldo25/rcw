@@ -21,9 +21,9 @@ type Item = {
 const ITEMS: Item[] = [
   {
     tag: "Code",
-    title: "Hand-typed, not templated",
+    title: "Custom packages, hand-built",
     description:
-      "Every site starts from scratch and gets built line by line, then reviewed and adjusted by hand — not spat out of a generator and left as-is.",
+      "Custom packages are planned and built for the business, then reviewed and adjusted by hand. The lower-cost Launch Card uses a reusable RCW layout.",
     visual: (
       <MiniTerminal
         filename="hero.tsx"

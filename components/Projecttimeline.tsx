@@ -23,7 +23,7 @@ const STEPS: Step[] = [
   {
     step: "02",
     title: "Design",
-    description: "A look built for your business — not a reskinned template.",
+    description: "Custom packages get a design planned around your business. Launch Card uses a reusable RCW layout.",
   },
   {
     step: "03",

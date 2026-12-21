@@ -32,7 +32,7 @@ export default function TermsOfServicePage() {
         <div>
           <h2 className="text-xl font-bold mb-3">2. Quotes</h2>
           <p className="text-[var(--color-muted)]">
-            Figures shown on this website (including the budget slider) are
+            Prices shown on this website (including package starting prices) are
             indicative starting points, not binding quotes. A final price is
             only confirmed once we&apos;ve discussed your specific requirements
             directly.
@@ -48,6 +48,11 @@ export default function TermsOfServicePage() {
             projects may use milestone payments stated in the quote. Domain
             renewal, hosting, paid third-party services, and post-launch work
             are separate costs and will be explained before you agree to them.
+            For the R5,000 Starter package, an instalment option is available
+            with R1,000 due to begin and four monthly payments of R1,000. Under
+            that option, the site remains live while payments are up to date.
+            Ownership transfers after the full build price is paid. The due
+            dates and payment terms are recorded in the written quote.
           </p>
         </div>
 

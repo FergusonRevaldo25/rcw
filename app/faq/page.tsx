@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "How long does a site take?",
-    a: "A Starter site usually takes 1–2 weeks, a Business site 2–4 weeks, and a booking or shop project around 4–6 weeks. The clock starts once we have your deposit and the information we need. A larger or unusual project may take longer, and your quote will say so.",
+    a: "A Launch Card usually takes 3–5 days, a Starter site 1–2 weeks, a Business site 2–4 weeks, and a booking or shop project 4–6 weeks. The clock starts once we have your first payment and the information we need. Your quote confirms the timing.",
   },
   {
     q: "Do I need to know anything technical?",
@@ -18,11 +18,15 @@ const faqs = [
   },
   {
     q: "What if my budget is tight?",
-    a: "Choose the closest starting package on the home page or Services page. We can also discuss a smaller scope. The package price is a starting point, and your written quote confirms the full price and exactly what it includes before you commit.",
+    a: "Choose the closest starting package on the home page or Services page. The Launch Card starts at R1,000 for a simple page using an RCW layout. Starter websites begin at R5,000, and you can pay R1,000 to begin then four monthly payments of R1,000. Your written quote confirms the full total, schedule, and inclusions before you commit.",
   },
   {
     q: "Is the price I pay a one-time cost?",
-    a: "The build price is a once-off payment. For standard projects, it is split into 50% after you approve the written quote and 50% after you review the finished site, before it goes live. Your quote lists any different milestones for a larger project.",
+    a: "The build price is a once-off total. Standard projects use 50% to book the work and 50% after you review the finished site, before it goes live. Starter also has an instalment option of R1,000 to begin followed by four monthly payments of R1,000. The site stays live while payments are up to date, and you own it once it is fully paid. The written quote records the agreed plan.",
+  },
+  {
+    q: "What does the R1,000 Starter payment plan include?",
+    a: "It pays the R5,000 Starter build total in five R1,000 payments: one to begin and four monthly payments. Domain and hosting are separate. Your site stays live while instalments are up to date. You own the finished site after the final payment.",
   },
   {
     q: "Do I have to pay for my domain every year?",

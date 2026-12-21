@@ -151,11 +151,10 @@ export default function BuildDemo() {
             Actually <span className="gradient-text">hand-coded</span>.
           </h2>
           <p className="text-[var(--color-muted)] max-w-md">
-            I write every line. I also use Claude to review it, catch bugs, and
-            flag things I'd otherwise miss which is the honest version of
-            "hand-coded" in 2026. No drag-and-drop templates, no AI output
-            pretending to be custom. Here's roughly what that looks like from
-            the inside, from first component to production deploy.
+            Custom packages are planned and hand-coded, with AI tools used to
+            review the work and catch issues. The R1,000 Launch Card uses a
+            reusable RCW layout to keep the price accessible. Here&apos;s a look
+            at how a custom page comes together, from first component to launch.
           </p>
         </div>
 

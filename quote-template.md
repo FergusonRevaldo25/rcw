@@ -7,7 +7,7 @@ Copy this document for each enquiry and replace every bracketed field. Send the 
 **Prepared for:** [Client name / business]
 **Date:** [Date]
 **Quote valid until:** [Date]
-**Starting package:** [Starter / Business / Booking or shop]
+**Starting package:** [Launch Card / Starter / Business / Booking or Shop]
 
 ## What we will build
 
@@ -36,8 +36,12 @@ We will help organize your information. Copywriting, photography, logo design, o
 
 **One-time build total:** R[amount]
 
+Choose and keep only the agreed payment schedule below.
+
+- **Launch Card:** [amount] due [when and how it will be paid]
 - **50% deposit:** R[amount] after you approve this quote, to book the project
 - **Final 50%:** R[amount] after you review the completed website and before launch
+- **Starter instalment option:** R1,000 to begin, followed by four monthly payments of R1,000. The site stays live while payments are up to date. Ownership transfers after the full build price is paid.
 
 Any change to this schedule will be written here: [details or “none”].
 
