@@ -1,166 +1,130 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
 import { useSiteConfig } from "@/lib/site-config";
 
-// Broad stage name shown as the big header — a handful of milestones, not
-// tied to every R500 step. Just gives the price a "feel."
-type Stage = { min: number; label: string };
-
-const STAGES: Stage[] = [
-  { min: 500, label: "Starter landing page" },
-  { min: 2000, label: "Single-page site" },
-  { min: 5000, label: "Small multi-page site" },
-  { min: 8000, label: "Multi-page site" },
-  { min: 15000, label: "Full custom build" },
-  { min: 22000, label: "Booking-enabled site" },
-  { min: 30000, label: "E-commerce starter" },
-  { min: 36000, label: "Full web app" },
+const PACKAGES = [
+  {
+    price: 5000,
+    name: "Starter",
+    fit: "For a new or small business that needs a clear online home.",
+    pages: "One-page website",
+    features: [
+      "Custom look using your business colours",
+      "Works on phones, tablets, and computers",
+      "Contact details and WhatsApp link",
+      "Key information set up so Google can understand your business",
+      "Help connecting your domain",
+    ],
+    timing: "Usually 1–2 weeks",
+  },
+  {
+    price: 12000,
+    name: "Business",
+    fit: "For a business that needs room to explain its services and build trust.",
+    pages: "Up to five pages",
+    features: [
+      "Everything in Starter",
+      "Contact form sent to your email",
+      "Services, testimonials, or photo gallery",
+      "Google Maps, if useful for your business",
+      "Each page labelled clearly for Google and people sharing your site",
+    ],
+    timing: "Usually 2–4 weeks",
+    popular: true,
+  },
+  {
+    price: 22000,
+    name: "Booking or shop",
+    fit: "For a business that needs customers to book or buy online.",
+    pages: "Custom page count and features",
+    features: [
+      "A booking flow or starter online shop",
+      "Payments or booking tools where required",
+      "Customer emails for key actions, if scoped",
+      "A written plan for any extra systems needed",
+      "Final features and price agreed before work",
+    ],
+    timing: "Usually 4–6 weeks",
+  },
 ];
-
-// The actual checklist — a specific thing unlocks roughly every R500–1500,
-// so dragging the slider visibly builds up the quote step by step instead
-// of jumping between a few big brackets.
-type Feature = { min: number; label: string };
-
-const FEATURES: Feature[] = [
-  { min: 500, label: "1 page" },
-  { min: 1000, label: "Mobile-friendly design" },
-  { min: 1500, label: "Custom colour scheme" },
-  { min: 2000, label: "Custom design, not a template" },
-  { min: 2500, label: "Contact form" },
-  { min: 3000, label: "Up to 3 pages" },
-  { min: 3500, label: "Basic SEO setup" },
-  { min: 4000, label: "Social media links" },
-  { min: 4500, label: "Google Maps embed" },
-  { min: 5000, label: "Up to 5 pages" },
-  { min: 5500, label: "Photo gallery" },
-  { min: 6000, label: "Testimonials section" },
-  { min: 6500, label: "WhatsApp click-to-chat button" },
-  { min: 7000, label: "FAQ section" },
-  { min: 7500, label: "Blog / news section" },
-  { min: 8500, label: "Animations & transitions" },
-  { min: 9500, label: "CMS — log in and edit content yourself" },
-  { min: 10500, label: "Unlimited pages" },
-  { min: 12000, label: "Newsletter signup" },
-  { min: 13500, label: "Advanced SEO (schema, sitemap)" },
-  { min: 15000, label: "Calendar / booking system" },
-  { min: 17000, label: "Automated email confirmations" },
-  { min: 19500, label: "Customer accounts / login" },
-  { min: 22000, label: "Online payments" },
-  { min: 25000, label: "Product catalog" },
-  { min: 28000, label: "Order management dashboard" },
-  { min: 31000, label: "Admin dashboard" },
-  { min: 34000, label: "PWA — installable, works offline" },
-  { min: 37000, label: "Custom integrations / API work" },
-];
-
-const MIN = 500;
-const MAX = 40000;
-const STEP = 500;
 
 function formatRand(value: number) {
   return `R${value.toLocaleString("en-ZA")}`;
 }
 
 export default function BudgetBar() {
-  const [budget, setBudget] = useState(10000);
-  const { update } = useSiteConfig();
+  const { budget, tierLabel, update } = useSiteConfig();
 
-  const stage = useMemo(() => {
-    return [...STAGES].reverse().find((s) => budget >= s.min) ?? STAGES[0];
-  }, [budget]);
-
-  const unlockedFeatures = useMemo(
-    () => FEATURES.filter((f) => budget >= f.min),
-    [budget],
-  );
-
-  const nextFeature = useMemo(
-    () => FEATURES.find((f) => budget < f.min),
-    [budget],
-  );
-
-  // Keep the shared config in sync so the Contact page can send along the
-  // full checklist, not just the broad stage name.
-  useEffect(() => {
-    update({
-      budget,
-      tierLabel: stage.label,
-      budgetFeatures: unlockedFeatures.map((f) => f.label),
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [budget, stage.label, unlockedFeatures]);
+  function choosePackage(pkg: (typeof PACKAGES)[number]) {
+    update({ budget: pkg.price, tierLabel: pkg.name, budgetFeatures: [pkg.pages, ...pkg.features] });
+  }
 
   return (
     <div className="gradient-ring rounded-2xl bg-[var(--color-bg-raised)] p-6 md:p-8">
-      <div className="flex items-baseline justify-between mb-6">
-        <p className="text-sm text-[var(--color-muted)]">Drag your budget</p>
-        <p className="text-3xl font-bold gradient-text font-[var(--font-display)]">
-          {formatRand(budget)}
+      <div className="mb-5">
+        <p className="text-sm text-[var(--color-muted)]">Simple starting prices</p>
+        <h2 className="mt-1 text-2xl font-bold">Choose the closest fit</h2>
+        <p className="mt-2 text-sm text-[var(--color-muted)]">
+          These are one-time website build prices. We confirm the exact features and total in writing before you pay.
         </p>
       </div>
 
-      <input
-        type="range"
-        min={MIN}
-        max={MAX}
-        step={STEP}
-        value={budget}
-        onChange={(e) => setBudget(Number(e.target.value))}
-        className="gradient-range"
-        aria-label="Select your budget"
-      />
+      <div className="space-y-3">
+        {PACKAGES.map((pkg) => {
+          const selected = tierLabel === pkg.name;
+          return (
+            <div
+              key={pkg.name}
+              className={`rounded-xl border p-4 transition-colors ${
+                selected
+                  ? "border-[var(--color-magenta)] bg-[var(--color-bg)]"
+                  : "border-black/10"
+              }`}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-semibold">{pkg.name}</h3>
+                    {pkg.popular && (
+                      <span className="rounded-full gradient-accent px-2 py-0.5 text-[10px] font-semibold text-white">
+                        MOST CHOSEN
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs text-[var(--color-muted)]">{pkg.fit}</p>
+                </div>
+                <p className="font-bold whitespace-nowrap">From {formatRand(pkg.price)}</p>
+              </div>
 
-      <div className="mt-8">
-        <p className="text-lg font-semibold mb-3">{stage.label}</p>
-
-        <ul className="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar pr-1">
-          {unlockedFeatures.map((f) => (
-            <li key={f.label} className="flex items-center gap-2 text-sm">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 12 12"
-                fill="none"
-                className="shrink-0 text-[var(--color-magenta)]"
+              <p className="mt-3 text-sm font-medium">{pkg.pages}</p>
+              <ul className="mt-2 space-y-1 text-xs text-[var(--color-muted)]">
+                {pkg.features.map((feature) => (
+                  <li key={feature}>• {feature}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-[var(--color-muted)]">Typical timing: {pkg.timing}, once we have your content and approval.</p>
+              <button
+                type="button"
+                aria-pressed={selected}
+                onClick={() => choosePackage(pkg)}
+                className={`mt-3 min-h-10 rounded-full px-4 text-sm font-semibold ${
+                  selected ? "gradient-accent text-white" : "border border-black/15 hover:border-black/30"
+                }`}
               >
-                <path
-                  d="M2 6l2.5 2.5L10 3"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {f.label}
-            </li>
-          ))}
-        </ul>
-
-        {nextFeature && (
-          <p className="mt-3 text-xs text-[var(--color-muted)]">
-            +{formatRand(nextFeature.min - budget)} unlocks:{" "}
-            <span className="font-medium text-[var(--color-fg)]">
-              {nextFeature.label}
-            </span>
-          </p>
-        )}
-
-        <Link href="/contact" className="btn-primary mt-6 inline-flex">
-          Get this quote
-        </Link>
+                {selected ? "Selected" : "Choose this starting point"}
+              </button>
+            </div>
+          );
+        })}
       </div>
 
-      <p className="mt-6 text-xs text-[var(--color-muted)] border-t border-black/10 pt-4">
-        This is a once-off build cost. Your domain (renewed yearly, price
-        depends on which one you pick) and any support after launch are billed
-        separately —{" "}
-        <Link href="/faq" className="underline hover:text-[var(--color-fg)]">
-          see the FAQ
-        </Link>{" "}
-        for how that works.
+      <Link href="/contact" className="btn-primary mt-5 inline-flex">
+        {budget ? `Ask about ${tierLabel}` : "Ask for a clear quote"}
+      </Link>
+
+      <p className="mt-5 border-t border-black/10 pt-4 text-xs text-[var(--color-muted)]">
+        Domain renewal, hosting plans, paid booking or payment services, copywriting, photography, and extra features may cost extra. We explain any extra cost before you agree. No monthly care plan is required to request a quote.
       </p>
     </div>
   );

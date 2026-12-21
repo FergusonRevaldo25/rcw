@@ -66,7 +66,11 @@ export default function ContactPage() {
     ];
 
     if (hasBudgetSelection) {
-      lines.push("", "--- Budget ---", `${formatRand(budget!)} — ${tierLabel}`);
+      lines.push(
+        "",
+        "--- Package starting point ---",
+        `From ${formatRand(budget!)} — ${tierLabel}`,
+      );
       if (budgetFeatures.length > 0) {
         lines.push("Included at this budget:");
         budgetFeatures.forEach((f) => lines.push(`  • ${f}`));
@@ -146,7 +150,7 @@ export default function ContactPage() {
     <section className="container-page py-20 max-w-xl">
       <h1 className="text-4xl font-bold mb-4">Get a quote</h1>
       <p className="text-[var(--color-muted)] mb-10">
-        Tell us about your business and what you need. We'll reply within a day
+        Tell us about your business and what you need. We&apos;ll reply within a day
         with a straight answer on cost and timeline.
       </p>
 
@@ -177,7 +181,7 @@ export default function ContactPage() {
               <ul className="space-y-1 text-sm text-[var(--color-muted)]">
                 {hasBudgetSelection && (
                   <li>
-                    Budget: {formatRand(budget!)} — {tierLabel}
+                    Starting point: from {formatRand(budget!)} — {tierLabel}
                     {budgetFeatures.length > 0 && (
                       <span className="block text-xs mt-0.5">
                         {budgetFeatures.length} items included

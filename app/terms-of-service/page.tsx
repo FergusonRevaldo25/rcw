@@ -34,7 +34,7 @@ export default function TermsOfServicePage() {
           <p className="text-[var(--color-muted)]">
             Figures shown on this website (including the budget slider) are
             indicative starting points, not binding quotes. A final price is
-            only confirmed once we've discussed your specific requirements
+            only confirmed once we&apos;ve discussed your specific requirements
             directly.
           </p>
         </div>
@@ -42,11 +42,12 @@ export default function TermsOfServicePage() {
         <div>
           <h2 className="text-xl font-bold mb-3">3. Payment</h2>
           <p className="text-[var(--color-muted)]">
-            The build cost is a once-off fee, agreed before work begins. Your
-            domain name is a separate, recurring yearly cost, renewed annually
-            to keep your site live — this applies no matter who builds your
-            site. Any ongoing support after launch is billed separately unless
-            otherwise agreed in writing.
+            The build cost is a once-off fee agreed in the written quote. For
+            standard projects, 50% is due after quote approval to book the work
+            and 50% after review of the completed site before launch. Larger
+            projects may use milestone payments stated in the quote. Domain
+            renewal, hosting, paid third-party services, and post-launch work
+            are separate costs and will be explained before you agree to them.
           </p>
         </div>
 
@@ -55,14 +56,14 @@ export default function TermsOfServicePage() {
           <p className="text-[var(--color-muted)]">
             The scope of revisions included is agreed with you before work
             begins. Changes beyond that agreed scope may incur an additional
-            cost, which we'll always discuss with you first.
+            cost, which we&apos;ll always discuss with you first.
           </p>
         </div>
 
         <div>
           <h2 className="text-xl font-bold mb-3">5. Ownership</h2>
           <p className="text-[var(--color-muted)]">
-            Once your website is paid for in full, it's yours. You own the final
+            Once your website is paid for in full, it&apos;s yours. You own the final
             site and its content, subject to any third-party licenses (such as
             stock imagery) disclosed at the time.
           </p>
@@ -71,9 +72,9 @@ export default function TermsOfServicePage() {
         <div>
           <h2 className="text-xl font-bold mb-3">6. Liability</h2>
           <p className="text-[var(--color-muted)]">
-            We aim to deliver a working, reliable website, but we can't
+            We aim to deliver a working, reliable website, but we can&apos;t
             guarantee uninterrupted uptime, since hosting and third-party
-            services are outside our direct control. We're not liable for
+            services are outside our direct control. We&apos;re not liable for
             indirect or consequential losses arising from use of your website.
           </p>
         </div>
