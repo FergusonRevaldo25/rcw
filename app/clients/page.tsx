@@ -39,6 +39,20 @@ const CLIENTS: Client[] = [
     description: "A website built for a rugby academy.",
     url: "https://www.hoperugbyacademy.co.za/",
   },
+  {
+    id: "avora-travel",
+    name: "Avora Travel",
+    category: "Travel",
+    description: "A website built for a travel business.",
+    url: "https://www.avoratravel.co.za/",
+  },
+  {
+    id: "cpi-performance",
+    name: "CPI Performance",
+    category: "Business website",
+    description: "A custom website built to present CPI Performance and its services.",
+    url: "https://cpi-performance.vercel.app/",
+  },
 ];
 
 function displayDomain(url: string) {

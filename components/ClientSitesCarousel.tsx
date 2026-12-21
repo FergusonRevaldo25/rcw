@@ -34,6 +34,20 @@ const SLIDES: Slide[] = [
     url: "https://retreatrfc-full.vercel.app/",
   },
   {
+    id: "avora-travel",
+    clientName: "Avora Travel",
+    category: "Travel · client website",
+    kind: "live",
+    url: "https://www.avoratravel.co.za/",
+  },
+  {
+    id: "cpi-performance",
+    clientName: "CPI Performance",
+    category: "Business website · client project",
+    kind: "live",
+    url: "https://cpi-performance.vercel.app/",
+  },
+  {
     id: "corner-coffee",
     clientName: "Corner Coffee Co.",
     category: "Coffee shop · menu & ordering (sample site)",
@@ -67,7 +81,7 @@ export default function ClientSitesCarousel() {
   return (
     <section className="container-page py-20 border-t border-black/10 overflow-x-hidden">
       <div className="mb-10">
-        <h2 className="text-3xl font-bold">Sites we've built</h2>
+        <h2 className="text-3xl font-bold">Sites we&apos;ve built</h2>
       </div>
 
       <FanCarousel
@@ -84,7 +98,7 @@ export default function ClientSitesCarousel() {
           </>
         )}
         renderCard={(slide, _index, isActive) => {
-          // Only the active card actually loads its iframe. With 5 live
+          // Only the active card actually loads its iframe. With 7 live
           // sites in this list, mounting all of them at once (regardless
           // of which one is showing) was the single biggest contributor
           // to page weight — each inactive card used to fetch an entire
