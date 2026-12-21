@@ -1,14 +1,3 @@
-// Drop v1.mp4, v2.mp4, v3.mp4, v4.mp4 into /public — that's all that's
-// needed for these to show up. Muted/looping/autoplay so they play inline
-// without the visitor needing to click anything (browsers block autoplay
-// with sound, which is why muted is required here).
-//
-// Keep these files small — short clips, low resolution, heavily
-// compressed. Four autoplaying videos on the home page adds directly to
-// page weight and load time the same way the client-site carousel's
-// iframes did; there's no lazy-load trick that helps once a video is set
-// to autoplay, so the fix here has to be the files themselves staying
-// tiny (aim for well under 1MB each).
 const projects = [
   { name: "Corner Coffee Co.", type: "Cafe · booking site", video: "/v1.mp4" },
   {
@@ -37,24 +26,26 @@ export default function FeaturedProjects() {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {projects.map((project) => (
-          <div
+          <details
             key={project.name}
-            className="rounded-xl border border-black/10 bg-[var(--color-bg-raised)] aspect-[4/3] overflow-hidden relative"
+            className="group rounded-xl border border-black/10 bg-[var(--color-bg-raised)] aspect-[4/3] overflow-hidden relative"
           >
+            <summary className="absolute inset-0 z-10 flex cursor-pointer list-none flex-col justify-end bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4 text-white marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-white group-open:hidden">
+              <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-lg backdrop-blur" aria-hidden="true">
+                ▶
+              </span>
+              <span className="font-semibold">{project.name}</span>
+              <span className="text-xs text-white/75">{project.type} · Play preview</span>
+            </summary>
             <video
               src={project.video}
-              autoPlay
+              controls
               muted
-              loop
               playsInline
-              preload="metadata"
-              aria-label="Website build preview clip"
-              className="absolute inset-0 w-full h-full object-cover"
+              preload="none"
+              aria-label={`${project.name} website build preview`}
+              className="absolute inset-0 h-full w-full object-cover"
             >
-              {/* Silent clips, no dialogue — this empty track exists so
-                  the video passes accessibility checks that look for a
-                  captions track, without fabricating captions for audio
-                  that doesn't exist. */}
               <track
                 kind="captions"
                 srcLang="en"
@@ -63,7 +54,7 @@ export default function FeaturedProjects() {
                 default
               />
             </video>
-          </div>
+          </details>
         ))}
       </div>
     </section>
