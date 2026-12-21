@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "How long does a site take?",
-    a: "A Launch Card usually takes 3–5 days, a Starter site 1–2 weeks, a Business site 2–4 weeks, and a booking or shop project 4–6 weeks. The clock starts once we have your first payment and the information we need. Your quote confirms the timing.",
+    a: "A Quick Link usually takes 2–3 business days, a Mini Profile 3–4 business days, a Launch Card 3–5 days, a Starter site 1–2 weeks, a Business site 2–4 weeks, and a booking or shop project 4–6 weeks. The clock starts once we have your first payment and the information we need. Your quote confirms the timing.",
   },
   {
     q: "Do I need to know anything technical?",
@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: "What if my budget is tight?",
-    a: "Choose the closest starting package on the home page or Services page. The Launch Card starts at R1,000 for a simple page using an RCW layout. Starter websites begin at R5,000, and you can pay R1,000 to begin then four monthly payments of R1,000. Your written quote confirms the full total, schedule, and inclusions before you commit.",
+    a: "Choose the closest starting package on the home page or Services page. Quick Link starts at R500, Mini Profile at R750, and Launch Card at R1,000. Starter websites begin at R5,000, and you can pay R1,000 to begin then four monthly payments of R1,000. Your written quote confirms the full total, schedule, and inclusions before you commit.",
   },
   {
     q: "Is the price I pay a one-time cost?",

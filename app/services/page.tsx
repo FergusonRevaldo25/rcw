@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Custom Website Packages and Services for Small Businesses",
   description:
-    "Compare four clear website packages, starting prices, payment options, timelines, and inclusions for your business.",
+    "Compare six clear website packages, starting prices, payment options, timelines, and inclusions for your business.",
   alternates: { canonical: "/services" },
 };
 
@@ -33,9 +33,11 @@ export default function ServicesPage() {
           Pick the closest starting point. We talk through what your business needs, then send a written quote listing the pages, features, timing, and full price. You approve that plan before any build work starts.
         </p>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {[
-            { title: "Launch Card", price: "From R1,000", timing: "3–5 days", body: "One simple page using an RCW layout, with your name or logo, introduction, colours, supplied photos, services and prices, WhatsApp button, and Google Maps location link. Includes one round of small edits." },
+            { title: "Quick Link", price: "From R500", timing: "2–3 business days", body: "One compact screen using an RCW layout, with your business name or logo, short introduction, WhatsApp and Instagram buttons, and one small text correction." },
+            { title: "Mini Profile", price: "From R750", timing: "3–4 business days", body: "One scrolling page using an RCW layout, with your introduction, up to three services, WhatsApp and Instagram buttons, one photo you provide, and one small edit round." },
+            { title: "Launch Card", price: "From R1,000", timing: "3–5 days", body: "One page using an RCW layout, with your name or logo, introduction, colours, up to three supplied photos, your full service and price list, WhatsApp and Instagram buttons, plus a Google Maps link. Includes one round of small edits." },
             { title: "Starter", price: "From R5,000", timing: "1–2 weeks", body: "A custom, mobile-ready one-page website with contact form, WhatsApp button, basic Google setup, and one round of edits." },
             { title: "Business", price: "From R12,000", timing: "2–4 weeks", body: "Up to five custom pages, contact and quote forms, WhatsApp, Google setup, and two rounds of edits." },
             { title: "Booking or Shop", price: "From R22,000", timing: "4–6 weeks", body: "Custom pages with an online booking calendar or product shop, payment setup, and a training walkthrough. Paid provider fees are separate." },

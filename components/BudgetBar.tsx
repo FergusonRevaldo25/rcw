@@ -5,14 +5,38 @@ import { useSiteConfig } from "@/lib/site-config";
 
 const PACKAGES = [
   {
+    name: "Quick Link",
+    price: 500,
+    timing: "2–3 business days",
+    fit: "For someone who needs one simple link for customers to contact them.",
+    features: [
+      "One compact screen using a reusable RCW layout",
+      "Your business name or logo and a short introduction",
+      "WhatsApp and Instagram buttons",
+      "One small text correction before publishing",
+    ],
+  },
+  {
+    name: "Mini Profile",
+    price: 750,
+    timing: "3–4 business days",
+    fit: "For a small service business that needs a little more room to introduce itself.",
+    features: [
+      "One scrolling page using a reusable RCW layout",
+      "Your business name, short intro, and up to three services",
+      "WhatsApp and Instagram buttons",
+      "One photo you provide and one small edit round",
+    ],
+  },
+  {
     name: "Launch Card",
     price: 1000,
     timing: "3–5 days",
     fit: "For a side business that needs one clean link to share on WhatsApp, Instagram, and Facebook.",
     features: [
-      "One simple page using an RCW layout",
-      "Your logo or business name, short introduction, colours, and supplied photos",
-      "Your services and prices",
+      "One longer page using an RCW layout",
+      "Your logo or business name, short introduction, colours, and up to three supplied photos",
+      "Your full service list and prices",
       "WhatsApp button and Google Maps location link",
       "One round of small edits",
     ],
@@ -81,7 +105,7 @@ export default function BudgetBar() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {PACKAGES.map((pkg) => {
           const selected = tierLabel === pkg.name;
           const isBusiness = pkg.name === "Business";

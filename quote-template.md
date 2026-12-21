@@ -7,7 +7,7 @@ Copy this document for each enquiry and replace every bracketed field. Send the 
 **Prepared for:** [Client name / business]
 **Date:** [Date]
 **Quote valid until:** [Date]
-**Starting package:** [Launch Card / Starter / Business / Booking or Shop]
+**Starting package:** [Quick Link / Mini Profile / Launch Card / Starter / Business / Booking or Shop]
 
 ## What we will build
 
