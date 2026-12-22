@@ -48,9 +48,14 @@
   if (window.__rcwRunnerLoaded) return;
   window.__rcwRunnerLoaded = true;
 
-  var FRAME_1 = origin + "/runner-1.png";
-  var FRAME_2 = origin + "/runner-2.png";
-  var FRAME_SWAP_MS = 160; // how fast the legs alternate — tune to taste
+  var FRAMES = [
+    origin + "/runner-frame-1.webp",
+    origin + "/runner-frame-2.webp",
+    origin + "/runner-frame-3.webp",
+    origin + "/runner-frame-4.webp",
+    origin + "/runner-frame-5.webp",
+  ];
+  var FRAME_SWAP_MS = 160; // duration per pose in the running cycle
 
   var storageKey = "rcw-runner-dismissed";
   if (config.dismissible && sessionStorage.getItem(storageKey) === "1") {
@@ -118,7 +123,7 @@
 
   var img = document.createElement("img");
   img.className = "rcw-runner-img";
-  img.src = FRAME_1;
+  img.src = FRAMES[0];
   img.alt = "";
   img.setAttribute("aria-hidden", "true");
   link.appendChild(img);
@@ -141,17 +146,15 @@
   track.appendChild(link);
   document.body.appendChild(track);
 
-  // Two-frame run cycle — swap the image src on an interval rather than
-  // using a sprite sheet, since it's simpler and these are already two
-  // separate small files.
+  // Five-frame run cycle, using lightweight transparent WebP images.
   var reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
   if (!reducedMotion) {
-    var showingFrame1 = true;
+    var frameIndex = 0;
     setInterval(function () {
-      img.src = showingFrame1 ? FRAME_2 : FRAME_1;
-      showingFrame1 = !showingFrame1;
+      frameIndex = (frameIndex + 1) % FRAMES.length;
+      img.src = FRAMES[frameIndex];
     }, FRAME_SWAP_MS);
   }
 })();
