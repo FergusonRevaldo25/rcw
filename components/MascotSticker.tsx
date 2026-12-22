@@ -13,11 +13,11 @@ const PREFILLED_MESSAGE = "Hi RCW, I'd like a quote for a website.";
 // entries here — everything else adapts. Message is optional per pose;
 // omit it to reuse the previous pose's message.
 const POSES = [
-  { src: "/mascot (1).png", width: 944, height: 1104, message: "Speak to me on WhatsApp 👋" },
-  { src: "/mascot (2).png", width: 944, height: 1104, message: "Free quote? Just ask 👍" },
-  { src: "/mascot (3).png", width: 944, height: 1104, message: "Hey! Got a project in mind? 👋" },
-  { src: "/mascot (4).png", width: 1088, height: 1445, message: "Why don't you have a website yet?! 😤" },
-  { src: "/mascot (5).png", width: 1084, height: 1451, message: "Get one noooow!! 🔥" },
+  { src: "/mascot (1).png", message: "Speak to me on WhatsApp 👋" },
+  { src: "/mascot (2).png", message: "Free quote? Just ask 👍" },
+  { src: "/mascot (3).png", message: "Hey! Got a project in mind? 👋" },
+  { src: "/mascot (4).png", message: "Why don't you have a website yet?! 😤" },
+  { src: "/mascot (5).png", message: "Get one noooow!! 🔥" },
 ];
 
 const POSE_INTERVAL_MS = 5000; // how long each pose shows before crossfading to the next
@@ -125,8 +125,6 @@ export default function MascotSticker() {
                 alt="RCW mascot character"
                 aria-hidden="true"
                 fill
-                width={pose.width}
-                height={pose.height}
                 sizes="(min-width: 1024px) 256px, (min-width: 768px) 224px, 176px"
                 className={`object-contain object-bottom drop-shadow-2xl transition-opacity duration-700 ease-in-out ${
                   i === poseIndex ? "opacity-100" : "opacity-0"
